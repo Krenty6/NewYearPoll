@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний опрос 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #d32f2f;
+            --secondary: #388e3c;
+            --accent: #ff9800;
+            --light: #fff8e1;
+            --dark: #1a237e;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --blue-light: #e3f2fd;
+            --red-light: #ffebee;
+            --green-light: #e8f5e9;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a2e1f 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        /* Фоновые украшения */
+        .decoration {
+            position: fixed;
+            z-index: 1;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .snowflake {
+            position: fixed;
+            color: white;
+            opacity: 0.5;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+                        0 0 50px rgba(255, 215, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            border: 3px solid var(--gold);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), #8b0000, #c2185b);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--gold);
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 152, 0, 0.2) 0%, transparent 50%);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffd700, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            font-size: 3rem;
+            color: var(--gold);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .content {
+            padding: 35px;
+            min-height: 600px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        h2 i {
+            margin-right: 15px;
+            color: var(--secondary);
+            background: var(--green-light);
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #333;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        label i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2),
+                        inset 0 2px 5px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .radio-option:hover, .checkbox-option:hover {
+            background: linear-gradient(135deg, #f0f0f0, #f9f9f9);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+        
+        .radio-option label, .checkbox-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .other-input {
+            margin-top: 15px;
+            margin-left: 35px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .other-input.active {
+            display: block;
+        }
+        
+        .other-input input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 5px;
+            background: #fff;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary), #c2185b);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #b71c1c, var(--primary));
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(211, 47, 47, 0.5);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), #2e7d32);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #1b5e20, var(--secondary));
+            box-shadow: 0 10px 20px rgba(56, 142, 60, 0.5);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #ff6f00);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+        
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #e65100, var(--accent));
+            box-shadow: 0 10px 20px rgba(255, 152, 0, 0.5);
+        }
+        
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .user-info {
+            background: linear-gradient(135deg, var(--green-light), #e8f5e9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .user-info span {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .admin-panel {
+            background: linear-gradient(135deg, #fff3e0, #fff8e1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 2px solid var(--accent);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .stat-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+        
+        .stat-count {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .user-match {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .match-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .responses-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .responses-table th, .responses-table td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .responses-table th {
+            background: linear-gradient(135deg, var(--primary), #c2185b);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .responses-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .responses-table tr:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.002);
+            transition: transform 0.2s;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            animation: slideInRight 0.3s;
+            min-width: 300px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, var(--secondary), #43a047);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, var(--primary), #d32f2f);
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, #2196f3, #0d47a1);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f5f5, #eeeeee);
+            color: #666;
+            border-top: 3px solid var(--gold);
+            margin-top: 40px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            border-radius: 10px;
+        }
+        
+        .question-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .question-nav-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            background-color: white;
+            color: #666;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question-nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .question-nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), #c2185b);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+        
+        .question-nav-btn.answered {
+            background: linear-gradient(135deg, var(--secondary), #2e7d32);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.4;
+            padding: 15px;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .required {
+            color: var(--primary);
+            font-weight: 800;
+        }
+        
+        .match-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        
+        .match-high {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+        }
+        
+        .match-medium {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+        
+        .match-low {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .responses-table {
+                font-size: 0.85rem;
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .responses-table th, .responses-table td {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .question-nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые украшения -->
+    <div class="decoration" style="top: 5%; left: 5%; font-size: 3rem; color: var(--gold);">
+        <i class="fas fa-star"></i>
+    </div>
+    <div class="decoration" style="top: 10%; right: 8%; font-size: 2.5rem; color: var(--primary);">
+        <i class="fas fa-gift"></i>
+    </div>
+    <div class="decoration" style="bottom: 15%; left: 7%; font-size: 2.8rem; color: var(--secondary);">
+        <i class="fas fa-tree"></i>
+    </div>
+    <div class="decoration" style="bottom: 20%; right: 5%; font-size: 2rem; color: var(--accent);">
+        <i class="fas fa-snowflake"></i>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-tree"></i>
+            </div>
+            <h1>Новогодний опрос 2026</h1>
+            <p>Поделитесь своими новогодними традициями и узнайте, насколько ваши ответы совпадают с ответами других участников!</p>
+        </div>
+        
+        <div class="content">
+            <!-- Страница регистрации -->
+            <div id="register-page" class="page active">
+                <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+                <p>Пожалуйста, зарегистрируйтесь, чтобы принять участие в новогоднем опросе и увидеть сравнение своих ответов с другими.</p>
+                
+                <div class="form-group" id="username-group">
+                    <label for="username"><i class="fas fa-user"></i> Имя пользователя <span class="required">*</span></label>
+                    <input type="text" id="username" placeholder="Введите ваше имя">
+                    <div class="error-message">Пожалуйста, введите имя пользователя</div>
+                </div>
+                
+                <div class="form-group" id="email-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email <span class="required">*</span></label>
+                    <input type="email" id="email" placeholder="example@mail.com">
+                    <div class="error-message">Пожалуйста, введите корректный email</div>
+                </div>
+                
+                <div class="form-group" id="password-group">
+                    <label for="password"><i class="fas fa-lock"></i> Пароль <span class="required">*</span></label>
+                    <input type="password" id="password" placeholder="Не менее 6 символов">
+                    <div class="error-message">Пароль должен содержать не менее 6 символов</div>
+                </div>
+                
+                <div class="form-group" id="confirm-password-group">
+                    <label for="confirm-password"><i class="fas fa-lock"></i> Подтверждение пароля <span class="required">*</span></label>
+                    <input type="password" id="confirm-password" placeholder="Повторите пароль">
+                    <div class="error-message">Пароли не совпадают</div>
+                </div>
+                
+                <button id="register-btn" class="btn"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+                <p style="margin-top: 20px;">Уже есть аккаунт? <a href="#" id="login-link" style="color: var(--primary); font-weight: 600;">Войти</a></p>
+            </div>
+            
+            <!-- Страница входа -->
+            <div id="login-page" class="page">
+                <h2><i class="fas fa-sign-in-alt"></i> Вход в систему</h2>
+                <p>Войдите в свой аккаунт, чтобы продолжить участие в опросе или посмотреть результаты.</p>
+                
+                <div class="form-group" id="login-email-group">
+                    <label for="login-email"><i class="fas fa-envelope"></i> Email <span class="required">*</span></label>
+                    <input type="email" id="login-email" placeholder="example@mail.com">
+                    <div class="error-message">Пожалуйста, введите email</div>
+                </div>
+                
+                <div class="form-group" id="login-password-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> Пароль <span class="required">*</span></label>
+                    <input type="password" id="login-password" placeholder="Введите ваш пароль">
+                    <div class="error-message">Пожалуйста, введите пароль</div>
+                </div>
+                
+                <button id="login-btn" class="btn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+                <p style="margin-top: 20px;">Нет аккаунта? <a href="#" id="register-link" style="color: var(--primary); font-weight: 600;">Зарегистрироваться</a></p>
+                <p style="margin-top: 10px;"><a href="#" id="admin-login-link" style="color: var(--secondary); font-weight: 600;"><i class="fas fa-user-shield"></i> Войти как администратор</a></p>
+            </div>
+            
+            <!-- Страница входа администратора -->
+            <div id="admin-login-page" class="page">
+                <h2><i class="fas fa-lock"></i> Вход для администратора</h2>
+                <p>Введите пароль администратора для просмотра результатов опроса и статистики.</p>
+                
+                <div class="form-group" id="admin-password-group">
+                    <label for="admin-password"><i class="fas fa-key"></i> Пароль администратора <span class="required">*</span></label>
+                    <input type="password" id="admin-password" placeholder="Введите пароль администратора">
+                    <div class="error-message">Неверный пароль администратора</div>
+                </div>
+                
+                <button id="admin-login-btn" class="btn"><i class="fas fa-user-shield"></i> Войти как администратор</button>
+                <p style="margin-top: 20px;"><a href="#" id="back-to-login-link" style="color: var(--primary); font-weight: 600;">← Вернуться к обычному входу</a></p>
+            </div>
+            
+            <!-- Страница опроса -->
+            <div id="survey-page" class="page">
+                <div class="user-info">
+                    <div>Вы вошли как: <span id="current-user"></span></div>
+                    <button id="logout-btn" class="btn btn-small btn-accent"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="survey-progress"></div>
+                </div>
+                
+                <div class="question-counter">
+                    <h2><i class="fas fa-question-circle"></i> Вопросы опроса</h2>
+                    <div>Вопрос <span id="current-question">1</span> из <span id="total-questions">10</span></div>
+                </div>
+                
+                <div class="question-navigation" id="question-navigation">
+                    <!-- Кнопки навигации по вопросам будут созданы через JavaScript -->
+                </div>
+                
+                <div id="question-container">
+                    <!-- Вопросы будут загружены с помощью JavaScript -->
+                </div>
+                
+                <div class="button-group">
+                    <button id="prev-btn" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Предыдущий</button>
+                    <button id="next-btn" class="btn"><i class="fas fa-arrow-right"></i> Следующий</button>
+                    <button id="submit-survey-btn" class="btn btn-accent" style="display: none;"><i class="fas fa-check-circle"></i> Завершить опрос</button>
+                </div>
+            </div>
+            
+            <!-- Страница подтверждения -->
+            <div id="confirmation-page" class="page">
+                <h2><i class="fas fa-check-circle"></i> Спасибо за участие!</h2>
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-gift" style="font-size: 5rem; color: var(--accent); margin-bottom: 25px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));"></i>
+                    <p style="font-size: 1.5rem; margin-bottom: 20px; font-weight: 700; color: var(--primary);">Ваши ответы успешно сохранены!</p>
+                    <p style="font-size: 1.1rem; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">Теперь вы можете посмотреть, насколько ваши ответы совпадают с ответами других участников в статистике.</p>
+                    <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                        <button id="back-to-survey-btn" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Вернуться к опросу</button>
+                        <button id="view-admin-btn" class="btn"><i class="fas fa-chart-bar"></i> Перейти к статистике</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Админ-панель -->
+            <div id="admin-page" class="page">
+                <div class="user-info">
+                    <div>Вы вошли как: <span>Администратор</span></div>
+                    <button id="admin-logout-btn" class="btn btn-small btn-accent"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+                
+                <h2><i class="fas fa-chart-bar"></i> Панель администратора</h2>
+                <p>Здесь вы можете просмотреть все ответы пользователей и статистику совпадений.</p>
+                
+                <div class="tabs">
+                    <button class="tab active" data-tab="stats-tab">Статистика</button>
+                    <button class="tab" data-tab="responses-tab">Все ответы</button>
+                    <button class="tab" data-tab="matches-tab">Совпадения</button>
+                </div>
+                
+                <!-- Вкладка статистики -->
+                <div id="stats-tab" class="tab-content active">
+                    <div class="admin-panel">
+                        <h3><i class="fas fa-chart-pie"></i> Общая статистика опроса</h3>
+                        <p>Всего участников: <span id="total-participants" style="font-weight: 700; color: var(--primary); font-size: 1.2rem;">0</span></p>
+                        
+                        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button id="refresh-data-btn" class="btn btn-small"><i class="fas fa-sync-alt"></i> Обновить данные</button>
+                            <button id="export-data-btn" class="btn btn-small btn-secondary"><i class="fas fa-file-export"></i> Экспорт в CSV</button>
+                            <button id="clear-data-btn" class="btn btn-small btn-accent"><i class="fas fa-trash-alt"></i> Очистить все данные</button>
+                        </div>
+                        
+                        <div id="stats-container" class="stats-container">
+                            <!-- Статистика будет загружена с помощью JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Вкладка всех ответов -->
+                <div id="responses-tab" class="tab-content">
+                    <div class="admin-panel">
+                        <h3><i class="fas fa-table"></i> Все ответы пользователей</h3>
+                        <div style="overflow-x: auto; margin-top: 30px;">
+                            <table class="responses-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Пользователь</th>
+                                        <th>Email</th>
+                                        <th>Традиции</th>
+                                        <th>Планы на 2026</th>
+                                        <th>Подарок</th>
+                                        <th>Ожидания</th>
+                                        <th>Фильм</th>
+                                        <th>Настроение</th>
+                                        <th>Место</th>
+                                        <th>Подготовка</th>
+                                        <th>Пожелания</th>
+                                        <th>Дата</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="responses-table-body">
+                                    <!-- Данные будут загружены с помощью JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Вкладка совпадений -->
+                <div id="matches-tab" class="tab-content">
+                    <div class="admin-panel">
+                        <h3><i class="fas fa-users"></i> Совпадения ответов пользователей</h3>
+                        <p>Эта таблица показывает, насколько ответы каждого пользователя совпадают с наиболее популярными ответами.</p>
+                        
+                        <div style="margin-top: 20px;">
+                            <div class="user-match">
+                                <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                                <div>
+                                    <strong>Как работает система совпадений:</strong> Для каждого пользователя вычисляется процент вопросов, на которые его ответ совпал с самым популярным вариантом среди всех участников.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="overflow-x: auto; margin-top: 30px;">
+                            <table class="responses-table">
+                                <thead>
+                                    <tr>
+                                        <th>Пользователь</th>
+                                        <th>Email</th>
+                                        <th>Совпадение</th>
+                                        <th>Вопросы</th>
+                                        <th>Совпавшие ответы</th>
+                                        <th>Дата</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matches-table-body">
+                                    <!-- Данные будут загружены с помощью JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-tree" style="color: var(--secondary);"></i> Новогодний опрос 2026 © | Все ответы анонимны и используются только в статистических целях</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Все данные хранятся локально в вашем браузере</p>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+    
+    <script>
+        // Создаем снежинки (улучшенная версия без тормозов)
+        function createSnowflakes() {
+            const snowflakesContainer = document.createElement('div');
+            snowflakesContainer.id = 'snowflakes-container';
+            snowflakesContainer.style.position = 'fixed';
+            snowflakesContainer.style.top = '0';
+            snowflakesContainer.style.left = '0';
+            snowflakesContainer.style.width = '100%';
+            snowflakesContainer.style.height = '100%';
+            snowflakesContainer.style.pointerEvents = 'none';
+            snowflakesContainer.style.zIndex = '1';
+            document.body.appendChild(snowflakesContainer);
+            
+            // Создаем ограниченное количество снежинок для производительности
+            for (let i = 0; i < 20; i++) {
+                createSnowflake(snowflakesContainer);
+            }
+        }
+        
+        function createSnowflake(container) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            
+            // Начальная позиция
+            const startX = Math.random() * 100;
+            snowflake.style.left = `${startX}vw`;
+            snowflake.style.top = '-20px';
+            
+            // Размер
+            const size = Math.random() * 20 + 15;
+            snowflake.style.fontSize = `${size}px`;
+            
+            // Скорость падения
+            const speed = Math.random() * 3 + 2;
+            
+            container.appendChild(snowflake);
+            
+            // Анимация падения
+            let y = -20;
+            function fall() {
+                y += speed;
+                if (y > 100) {
+                    y = -20;
+                    snowflake.style.left = `${Math.random() * 100}vw`;
+                }
+                
+                // Небольшое колебание в стороны
+                const sway = Math.sin(y / 20) * 2;
+                snowflake.style.left = `${startX + sway}vw`;
+                snowflake.style.top = `${y}vh`;
+                
+                requestAnimationFrame(fall);
+            }
+            
+            // Запускаем с задержкой для разнообразия
+            setTimeout(fall, Math.random() * 5000);
+        }
+        
+        // Данные опроса (10 вопросов)
+        const surveyQuestions = [
+            {
+                id: 1,
+                question: "Какие новогодние традиции вы соблюдаете в своей семье?",
+                type: "checkbox",
+                options: ["Украшение ёлки", "Приготовление оливье", "Просмотр 'Иронии судьбы'", "Письмо Деду Морозу", "Загадывание желаний под бой курантов", "Подарки под ёлкой", "Другое (укажите)"],
+                required: true
+            },
+            {
+                id: 2,
+                question: "Как вы планируете встретить Новый 2026 год?",
+                type: "radio",
+                options: ["Дома с семьей", "В гостях у друзей", "В ресторане/кафе", "На природе/за городом", "В путешествии", "Еще не решил(а)", "Другое (укажите)"],
+                required: true
+            },
+            {
+                id: 3,
+                question: "Какой подарок вы хотели бы получить на Новый 2026 год?",
+                type: "text",
+                placeholder: "Опишите подарок, который вы хотели бы получить",
+                required: false
+            },
+            {
+                id: 4,
+                question: "Какие у вас ожидания от 2026 года?",
+                type: "radio",
+                options: ["Очень позитивные", "Скорее позитивные", "Нейтральные", "Скорее негативные", "Очень негативные", "Затрудняюсь ответить"],
+                required: true
+            },
+            {
+                id: 5,
+                question: "Какой ваш любимый новогодний фильм?",
+                type: "text",
+                placeholder: "Название фильма",
+                required: false
+            },
+            {
+                id: 6,
+                question: "Какое у вас новогоднее настроение?",
+                type: "select",
+                options: ["Отличное, жду праздник", "Нормальное", "Слегка грустное", "Не чувствую праздничного настроения", "Затрудняюсь ответить"],
+                required: true
+            },
+            {
+                id: 7,
+                question: "Где вы предпочитаете отмечать Новый год?",
+                type: "checkbox",
+                options: ["Дома", "На даче/загородом", "В гостях у родственников", "В ресторане/кафе", "В отеле", "За границей", "На природе", "Другое (укажите)"],
+                required: true
+            },
+            {
+                id: 8,
+                question: "Сколько времени вы обычно тратите на подготовку к Новому году?",
+                type: "radio",
+                options: ["Несколько дней", "Неделю", "2-3 недели", "Месяц и больше", "Практически не готовлюсь"],
+                required: true
+            },
+            {
+                id: 9,
+                question: "Во сколько лет вы перестали верить в Деда Мороза?",
+                type: "number",
+                placeholder: "Укажите возраст (или 0, если все еще верите)",
+                min: 0,
+                max: 100,
+                required: false
+            },
+            {
+                id: 10,
+                question: "Что бы вы пожелали всем в наступающем 2026 году?",
+                type: "textarea",
+                placeholder: "Введите ваши пожелания",
+                required: false
+            }
+        ];
+        
+        // Состояние приложения
+        const appState = {
+            currentPage: 'register',
+            currentUser: null,
+            isAdmin: false,
+            currentQuestionIndex: 0,
+            userAnswers: {},
+            adminPassword: "dima20092013"
+        };
+        
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            initEventListeners();
+            loadFromLocalStorage();
+            showPage(appState.currentPage);
+            
+            // Если пользователь уже вошел, показываем опрос
+            if (appState.currentUser && !appState.isAdmin) {
+                showPage('survey');
+                updateUserInfo();
+                loadQuestion(appState.currentQuestionIndex);
+                createQuestionNavigation();
+                updateProgressBar();
+            }
+        });
+        
+        // Инициализация обработчиков событий
+        function initEventListeners() {
+            // Ссылки для навигации
+            document.getElementById('login-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('login');
+                clearErrors('login');
+            });
+            
+            document.getElementById('register-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('register');
+                clearErrors('register');
+            });
+            
+            document.getElementById('admin-login-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('admin-login');
+                clearErrors('admin-login');
+            });
+            
+            document.getElementById('back-to-login-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('login');
+                clearErrors('login');
+            });
+            
+            // Вкладки в админ-панели
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Убираем активный класс у всех вкладок
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей вкладке
+                    this.classList.add('active');
+                    const tabId = this.dataset.tab;
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Кнопки
+            document.getElementById('register-btn').addEventListener('click', registerUser);
+            document.getElementById('login-btn').addEventListener('click', loginUser);
+            document.getElementById('admin-login-btn').addEventListener('click', loginAdmin);
+            document.getElementById('logout-btn').addEventListener('click', logoutUser);
+            document.getElementById('admin-logout-btn').addEventListener('click', logoutAdmin);
+            document.getElementById('prev-btn').addEventListener('click', prevQuestion);
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('submit-survey-btn').addEventListener('click', submitSurvey);
+            document.getElementById('back-to-survey-btn').addEventListener('click', () => showPage('survey'));
+            document.getElementById('view-admin-btn').addEventListener('click', () => {
+                appState.isAdmin = true;
+                showPage('admin');
+                loadAdminData();
+            });
+            
+            // Кнопки админ-панели
+            document.getElementById('refresh-data-btn').addEventListener('click', loadAdminData);
+            document.getElementById('export-data-btn').addEventListener('click', exportToCSV);
+            document.getElementById('clear-data-btn').addEventListener('click', clearAllData);
+            
+            // Валидация форм при вводе
+            document.getElementById('username')?.addEventListener('input', function() {
+                clearError('username-group');
+            });
+            
+            document.getElementById('email')?.addEventListener('input', function() {
+                clearError('email-group');
+            });
+            
+            document.getElementById('password')?.addEventListener('input', function() {
+                clearError('password-group');
+            });
+            
+            document.getElementById('confirm-password')?.addEventListener('input', function() {
+                clearError('confirm-password-group');
+            });
+            
+            document.getElementById('login-email')?.addEventListener('input', function() {
+                clearError('login-email-group');
+            });
+            
+            document.getElementById('login-password')?.addEventListener('input', function() {
+                clearError('login-password-group');
+            });
+            
+            document.getElementById('admin-password')?.addEventListener('input', function() {
+                clearError('admin-password-group');
+            });
+            
+            // Обработка выбора "Другое" в вопросах
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'radio' || e.target.type === 'checkbox') {
+                    const questionId = e.target.name.replace('q', '');
+                    const isOtherOption = e.target.value.includes('Другое');
+                    
+                    if (isOtherOption) {
+                        const otherInput = document.getElementById(`other-input-${questionId}`);
+                        if (otherInput) {
+                            otherInput.classList.toggle('active', e.target.checked);
+                            if (e.target.checked) {
+                                const input = otherInput.querySelector('input');
+                                if (input) {
+                                    setTimeout(() => input.focus(), 50);
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Сохраняем ответ при изменении
+                    if (appState.currentUser) {
+                        saveAnswer(parseInt(questionId));
+                        updateQuestionNavigation();
+                        updateProgressBar();
+                    }
+                }
+            });
+            
+            // Обработка текстовых полей
+            document.addEventListener('input', function(e) {
+                if (e.target.type === 'text' || e.target.type === 'textarea' || e.target.type === 'number') {
+                    const questionId = e.target.dataset.questionId;
+                    if (questionId && appState.currentUser) {
+                        saveAnswer(parseInt(questionId));
+                        updateQuestionNavigation();
+                        updateProgressBar();
+                    }
+                }
+            });
+            
+            // Обработка select
+            document.addEventListener('change', function(e) {
+                if (e.target.tagName === 'SELECT') {
+                    const questionId = e.target.dataset.questionId;
+                    if (questionId && appState.currentUser) {
+                        saveAnswer(parseInt(questionId));
+                        updateQuestionNavigation();
+                        updateProgressBar();
+                    }
+                }
+            });
+        }
+        
+        // Показать страницу
+        function showPage(pageId) {
+            // Скрыть все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показать выбранную страницу
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            appState.currentPage = pageId;
+            
+            // Загрузить данные админ-панели при входе
+            if (pageId === 'admin' && appState.isAdmin) {
+                loadAdminData();
+            }
+        }
+        
+        // Регистрация пользователя
+        function registerUser() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            let hasError = false;
+            
+            // Валидация
+            if (!username) {
+                showError('username-group', 'Пожалуйста, введите имя пользователя');
+                hasError = true;
+            }
+            
+            if (!email) {
+                showError('email-group', 'Пожалуйста, введите email');
+                hasError = true;
+            } else if (!isValidEmail(email)) {
+                showError('email-group', 'Введите корректный email адрес');
+                hasError = true;
+            }
+            
+            if (!password) {
+                showError('password-group', 'Пожалуйста, введите пароль');
+                hasError = true;
+            } else if (password.length < 6) {
+                showError('password-group', 'Пароль должен содержать не менее 6 символов');
+                hasError = true;
+            }
+            
+            if (!confirmPassword) {
+                showError('confirm-password-group', 'Пожалуйста, подтвердите пароль');
+                hasError = true;
+            } else if (password !== confirmPassword) {
+                showError('confirm-password-group', 'Пароли не совпадают');
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            // Проверка, существует ли пользователь
+            const users = JSON.parse(localStorage.getItem('newYearSurveyUsers') || '[]');
+            const userExists = users.some(user => user.email === email);
+            
+            if (userExists) {
+                showError('email-group', 'Пользователь с таким email уже зарегистрирован');
+                return;
+            }
+            
+            // Регистрация пользователя
+            const newUser = {
+                id: Date.now(),
+                username,
+                email,
+                password,
+                registrationDate: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('newYearSurveyUsers', JSON.stringify(users));
+            
+            // Автоматический вход
+            appState.currentUser = newUser;
+            appState.userAnswers = {};
+            saveToLocalStorage();
+            
+            showNotification('Регистрация прошла успешно!', 'success');
+            showPage('survey');
+            updateUserInfo();
+            loadQuestion(0);
+            createQuestionNavigation();
+            updateProgressBar();
+        }
+        
+        // Вход пользователя
+        function loginUser() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            if (!email) {
+                showError('login-email-group', 'Пожалуйста, введите email');
+                return;
+            }
+            
+            if (!password) {
+                showError('login-password-group', 'Пожалуйста, введите пароль');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('newYearSurveyUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showError('login-email-group', 'Неверный email или пароль');
+                showError('login-password-group', 'Неверный email или пароль');
+                return;
+            }
+            
+            appState.currentUser = user;
+            
+            // Загружаем сохраненные ответы пользователя
+            const allAnswers = JSON.parse(localStorage.getItem('newYearSurveyAnswers') || '{}');
+            if (allAnswers[user.id]) {
+                appState.userAnswers = allAnswers[user.id];
+                
+                // Определяем, на каком вопросе остановился пользователь
+                const answeredQuestions = Object.keys(appState.userAnswers);
+                if (answeredQuestions.length > 0) {
+                    appState.currentQuestionIndex = Math.min(
+                        answeredQuestions.length, 
+                        surveyQuestions.length - 1
+                    );
+                }
+            } else {
+                appState.userAnswers = {};
+            }
+            
+            saveToLocalStorage();
+            showNotification(`Добро пожаловать, ${user.username}!`, 'success');
+            showPage('survey');
+            updateUserInfo();
+            loadQuestion(appState.currentQuestionIndex);
+            createQuestionNavigation();
+            updateProgressBar();
+        }
+        
+        // Вход администратора
+        function loginAdmin() {
+            const password = document.getElementById('admin-password').value;
+            
+            if (!password) {
+                showError('admin-password-group', 'Пожалуйста, введите пароль администратора');
+                return;
+            }
+            
+            if (password === appState.adminPassword) {
+                appState.isAdmin = true;
+                showNotification('Вы вошли как администратор', 'success');
+                showPage('admin');
+                loadAdminData();
+            } else {
+                showError('admin-password-group', 'Неверный пароль администратора');
+            }
+        }
+        
+        // Выход пользователя
+        function logoutUser() {
+            appState.currentUser = null;
+            appState.userAnswers = {};
+            appState.currentQuestionIndex = 0;
+            saveToLocalStorage();
+            showPage('login');
+            showNotification('Вы вышли из системы', 'info');
+        }
+        
+        // Выход администратора
+        function logoutAdmin() {
+            appState.isAdmin = false;
+            showPage('login');
+            showNotification('Вы вышли из админ-панели', 'info');
+        }
+        
+        // Загрузка вопроса
+        function loadQuestion(index) {
+            if (index < 0 || index >= surveyQuestions.length) return;
+            
+            appState.currentQuestionIndex = index;
+            const question = surveyQuestions[index];
+            const container = document.getElementById('question-container');
+            
+            let html = `
+                <div class="question-text">${question.question} ${question.required ? '<span class="required">*</span>' : ''}</div>
+            `;
+            
+            // В зависимости от типа вопроса
+            switch(question.type) {
+                case 'radio':
+                    html += `<div class="radio-group">`;
+                    question.options.forEach((option, i) => {
+                        const isOther = option.includes('Другое');
+                        const optionId = `q${question.id}_option${i}`;
+                        const savedAnswer = appState.userAnswers[question.id];
+                        let isChecked = false;
+                        
+                        if (savedAnswer) {
+                            if (typeof savedAnswer === 'object' && savedAnswer.value) {
+                                isChecked = savedAnswer.value === option;
+                            } else if (typeof savedAnswer === 'string') {
+                                isChecked = savedAnswer === option;
+                            }
+                        }
+                        
+                        html += `
+                            <div class="radio-option">
+                                <input type="radio" id="${optionId}" name="q${question.id}" value="${option}" ${isChecked ? 'checked' : ''}>
+                                <label for="${optionId}">${option}</label>
+                            </div>
+                        `;
+                        
+                        // Поле для "Другое"
+                        if (isOther) {
+                            const otherValue = (savedAnswer && savedAnswer.other) || '';
+                            html += `
+                                <div id="other-input-${question.id}" class="other-input ${isChecked ? 'active' : ''}">
+                                    <input type="text" data-question-id="${question.id}" placeholder="Укажите ваш вариант" value="${otherValue}">
+                                </div>
+                            `;
+                        }
+                    });
+                    html += `</div>`;
+                    break;
+                    
+                case 'checkbox':
+                    html += `<div class="checkbox-group">`;
+                    question.options.forEach((option, i) => {
+                        const isOther = option.includes('Другое');
+                        const optionId = `q${question.id}_option${i}`;
+                        let isChecked = false;
+                        
+                        if (appState.userAnswers[question.id]) {
+                            const savedAnswer = appState.userAnswers[question.id];
+                            if (typeof savedAnswer === 'object' && savedAnswer.value && Array.isArray(savedAnswer.value)) {
+                                isChecked = savedAnswer.value.includes(option);
+                            } else if (Array.isArray(savedAnswer)) {
+                                isChecked = savedAnswer.includes(option);
+                            }
+                        }
+                        
+                        html += `
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="${optionId}" name="q${question.id}" value="${option}" ${isChecked ? 'checked' : ''}>
+                                <label for="${optionId}">${option}</label>
+                            </div>
+                        `;
+                        
+                        // Поле для "Другое"
+                        if (isOther) {
+                            const otherValue = (appState.userAnswers[question.id] && appState.userAnswers[question.id].other) || '';
+                            html += `
+                                <div id="other-input-${question.id}" class="other-input ${isChecked ? 'active' : ''}">
+                                    <input type="text" data-question-id="${question.id}" placeholder="Укажите ваш вариант" value="${otherValue}">
+                                </div>
+                            `;
+                        }
+                    });
+                    html += `</div>`;
+                    break;
+                    
+                case 'select':
+                    const savedAnswer = appState.userAnswers[question.id] || '';
+                    html += `<select id="q${question.id}" data-question-id="${question.id}">`;
+                    html += `<option value="">Выберите вариант</option>`;
+                    question.options.forEach(option => {
+                        html += `<option value="${option}" ${savedAnswer === option ? 'selected' : ''}>${option}</option>`;
+                    });
+                    html += `</select>`;
+                    break;
+                    
+                case 'textarea':
+                    const textValue = appState.userAnswers[question.id] || '';
+                    html += `<textarea id="q${question.id}" data-question-id="${question.id}" rows="5" placeholder="${question.placeholder || 'Введите ваш ответ...'}">${textValue}</textarea>`;
+                    break;
+                    
+                case 'text':
+                    const textInputValue = appState.userAnswers[question.id] || '';
+                    html += `<input type="text" id="q${question.id}" data-question-id="${question.id}" placeholder="${question.placeholder || 'Введите ваш ответ...'}" value="${textInputValue}">`;
+                    break;
+                    
+                case 'number':
+                    const numberValue = appState.userAnswers[question.id] || '';
+                    html += `<input type="number" id="q${question.id}" data-question-id="${question.id}" placeholder="${question.placeholder || 'Введите число'}" value="${numberValue}" min="${question.min || ''}" max="${question.max || ''}">`;
+                    break;
+            }
+            
+            container.innerHTML = html;
+            
+            // Обновляем счетчик вопросов
+            document.getElementById('current-question').textContent = index + 1;
+            document.getElementById('total-questions').textContent = surveyQuestions.length;
+            
+            // Обновляем кнопки навигации
+            document.getElementById('prev-btn').disabled = index === 0;
+            
+            if (index === surveyQuestions.length - 1) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-survey-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('submit-survey-btn').style.display = 'none';
+            }
+            
+            // Обновляем навигацию по вопросам
+            updateQuestionNavigation();
+            updateProgressBar();
+        }
+        
+        // Создание навигации по вопросам
+        function createQuestionNavigation() {
+            const navContainer = document.getElementById('question-navigation');
+            navContainer.innerHTML = '';
+            
+            surveyQuestions.forEach((question, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'question-nav-btn';
+                button.textContent = index + 1;
+                button.dataset.index = index;
+                
+                button.addEventListener('click', () => {
+                    // Сохраняем текущий ответ перед переходом
+                    if (appState.currentQuestionIndex !== index) {
+                        saveAnswer(surveyQuestions[appState.currentQuestionIndex].id);
+                    }
+                    loadQuestion(index);
+                });
+                
+                navContainer.appendChild(button);
+            });
+            
+            updateQuestionNavigation();
+        }
+        
+        // Обновление навигации по вопросам
+        function updateQuestionNavigation() {
+            const buttons = document.querySelectorAll('.question-nav-btn');
+            buttons.forEach((button, index) => {
+                button.classList.remove('active', 'answered');
+                
+                if (index === appState.currentQuestionIndex) {
+                    button.classList.add('active');
+                }
+                
+                // Проверяем, есть ли ответ на этот вопрос
+                const questionId = surveyQuestions[index].id;
+                if (appState.userAnswers[questionId]) {
+                    button.classList.add('answered');
+                }
+            });
+        }
+        
+        // Обновление прогресс-бара
+        function updateProgressBar() {
+            const answeredQuestions = Object.keys(appState.userAnswers).length;
+            const progress = (answeredQuestions / surveyQuestions.length) * 100;
+            document.getElementById('survey-progress').style.width = `${progress}%`;
+        }
+        
+        // Сохранение ответа
+        function saveAnswer(questionId) {
+            const question = surveyQuestions.find(q => q.id === questionId);
+            if (!question) return;
+            
+            let answerValue;
+            
+            switch(question.type) {
+                case 'radio':
+                    const selectedRadio = document.querySelector(`input[name="q${questionId}"]:checked`);
+                    if (selectedRadio) {
+                        answerValue = selectedRadio.value;
+                        
+                        // Если выбран вариант "Другое", сохраняем текст из поля
+                        if (answerValue.includes('Другое')) {
+                            const otherInput = document.querySelector(`#other-input-${questionId} input`);
+                            if (otherInput && otherInput.value.trim()) {
+                                appState.userAnswers[questionId] = {
+                                    value: answerValue,
+                                    other: otherInput.value.trim()
+                                };
+                            } else {
+                                appState.userAnswers[questionId] = answerValue;
+                            }
+                        } else {
+                            appState.userAnswers[questionId] = answerValue;
+                        }
+                    } else {
+                        delete appState.userAnswers[questionId];
+                    }
+                    break;
+                    
+                case 'checkbox':
+                    const checkedBoxes = document.querySelectorAll(`input[name="q${questionId}"]:checked`);
+                    const values = Array.from(checkedBoxes).map(cb => cb.value);
+                    
+                    if (values.length > 0) {
+                        // Если выбран вариант "Другое", сохраняем текст из поля
+                        if (values.some(v => v.includes('Другое'))) {
+                            const otherInput = document.querySelector(`#other-input-${questionId} input`);
+                            if (otherInput && otherInput.value.trim()) {
+                                appState.userAnswers[questionId] = {
+                                    value: values,
+                                    other: otherInput.value.trim()
+                                };
+                            } else {
+                                appState.userAnswers[questionId] = { value: values };
+                            }
+                        } else {
+                            appState.userAnswers[questionId] = values;
+                        }
+                    } else {
+                        delete appState.userAnswers[questionId];
+                    }
+                    break;
+                    
+                case 'select':
+                    const select = document.getElementById(`q${questionId}`);
+                    answerValue = select.value;
+                    if (answerValue) {
+                        appState.userAnswers[questionId] = answerValue;
+                    } else {
+                        delete appState.userAnswers[questionId];
+                    }
+                    break;
+                    
+                case 'textarea':
+                case 'text':
+                case 'number':
+                    const input = document.getElementById(`q${questionId}`);
+                    answerValue = input.value.trim();
+                    if (answerValue) {
+                        appState.userAnswers[questionId] = answerValue;
+                    } else {
+                        delete appState.userAnswers[questionId];
+                    }
+                    break;
+            }
+            
+            saveToLocalStorage();
+        }
+        
+        // Следующий вопрос
+        function nextQuestion() {
+            const currentQuestion = surveyQuestions[appState.currentQuestionIndex];
+            
+            // Проверка обязательных вопросов
+            if (currentQuestion.required && !appState.userAnswers[currentQuestion.id]) {
+                showNotification('Пожалуйста, ответьте на этот вопрос', 'error');
+                return;
+            }
+            
+            if (appState.currentQuestionIndex < surveyQuestions.length - 1) {
+                saveAnswer(currentQuestion.id);
+                loadQuestion(appState.currentQuestionIndex + 1);
+            }
+        }
+        
+        // Предыдущий вопрос
+        function prevQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                saveAnswer(surveyQuestions[appState.currentQuestionIndex].id);
+                loadQuestion(appState.currentQuestionIndex - 1);
+            }
+        }
+        
+        // Отправка опроса
+        function submitSurvey() {
+            const currentQuestion = surveyQuestions[appState.currentQuestionIndex];
+            
+            // Проверка обязательных вопросов
+            if (currentQuestion.required && !appState.userAnswers[currentQuestion.id]) {
+                showNotification('Пожалуйста, ответьте на этот вопрос', 'error');
+                return;
+            }
+            
+            // Сохраняем последний ответ
+            saveAnswer(currentQuestion.id);
+            
+            // Сохраняем все ответы пользователя
+            const allAnswers = JSON.parse(localStorage.getItem('newYearSurveyAnswers') || '{}');
+            allAnswers[appState.currentUser.id] = appState.userAnswers;
+            localStorage.setItem('newYearSurveyAnswers', JSON.stringify(allAnswers));
+            
+            // Сохраняем информацию о завершении опроса
+            const completions = JSON.parse(localStorage.getItem('newYearSurveyCompletions') || '[]');
+            const existingCompletion = completions.find(c => c.userId === appState.currentUser.id);
+            
+            if (!existingCompletion) {
+                completions.push({
+                    userId: appState.currentUser.id,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('newYearSurveyCompletions', JSON.stringify(completions));
+            }
+            
+            showNotification('Спасибо за участие в опросе!', 'success');
+            showPage('confirmation');
+        }
+        
+        // Загрузка данных для админ-панели
+        function loadAdminData() {
+            const users = JSON.parse(localStorage.getItem('newYearSurveyUsers') || '[]');
+            const allAnswers = JSON.parse(localStorage.getItem('newYearSurveyAnswers') || '{}');
+            const completions = JSON.parse(localStorage.getItem('newYearSurveyCompletions') || '[]');
+            
+            // Обновляем статистику
+            document.getElementById('total-participants').textContent = completions.length;
+            
+            // Загружаем статистику по вопросам
+            loadQuestionStats(allAnswers);
+            
+            // Заполняем таблицу ответов
+            loadResponsesTable(users, allAnswers, completions);
+            
+            // Загружаем таблицу совпадений
+            loadMatchesTable(users, allAnswers, completions);
+        }
+        
+        // Загрузка статистики по вопросам
+        function loadQuestionStats(allAnswers) {
+            const statsContainer = document.getElementById('stats-container');
+            if (!statsContainer) return;
+            
+            // Собираем статистику по каждому вопросу
+            const questionStats = {};
+            
+            // Инициализируем статистику для каждого вопроса
+            surveyQuestions.forEach(question => {
+                if (question.type === 'radio' || question.type === 'select') {
+                    // Для вопросов с одним вариантом
+                    questionStats[question.id] = {
+                        question: question.question,
+                        type: question.type,
+                        options: {},
+                        total: 0
+                    };
+                    
+                    // Инициализируем счетчики для каждого варианта
+                    question.options.forEach(option => {
+                        questionStats[question.id].options[option] = 0;
+                    });
+                } else if (question.type === 'checkbox') {
+                    // Для вопросов с несколькими вариантами
+                    questionStats[question.id] = {
+                        question: question.question,
+                        type: question.type,
+                        options: {},
+                        total: 0
+                    };
+                    
+                    // Инициализируем счетчики для каждого варианта
+                    question.options.forEach(option => {
+                        questionStats[question.id].options[option] = 0;
+                    });
+                }
+            });
+            
+            // Считаем ответы
+            Object.values(allAnswers).forEach(userAnswers => {
+                Object.entries(userAnswers).forEach(([questionId, answer]) => {
+                    const questionIdNum = parseInt(questionId);
+                    const question = surveyQuestions.find(q => q.id === questionIdNum);
+                    if (!question || !questionStats[questionIdNum]) return;
+                    
+                    questionStats[questionIdNum].total++;
+                    
+                    if (question.type === 'radio' || question.type === 'select') {
+                        // Для вопросов с одним вариантом
+                        let answerValue = '';
+                        if (typeof answer === 'string') {
+                            answerValue = answer;
+                        } else if (answer && answer.value) {
+                            answerValue = answer.value;
+                        }
+                        
+                        if (answerValue && questionStats[questionIdNum].options[answerValue] !== undefined) {
+                            questionStats[questionIdNum].options[answerValue]++;
+                        }
+                    } else if (question.type === 'checkbox') {
+                        // Для вопросов с несколькими вариантами
+                        let answers = [];
+                        if (Array.isArray(answer)) {
+                            answers = answer;
+                        } else if (answer && answer.value && Array.isArray(answer.value)) {
+                            answers = answer.value;
+                        }
+                        
+                        answers.forEach(ans => {
+                            if (questionStats[questionIdNum].options[ans] !== undefined) {
+                                questionStats[questionIdNum].options[ans]++;
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Отображаем статистику
+            let statsHTML = '';
+            
+            Object.entries(questionStats).forEach(([questionId, stats]) => {
+                if (stats.total === 0) return;
+                
+                statsHTML += `
+                    <div class="stat-card">
+                        <h4><i class="fas fa-chart-bar"></i> Вопрос ${questionId}: ${stats.question.substring(0, 50)}${stats.question.length > 50 ? '...' : ''}</h4>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">Всего ответов: ${stats.total}</p>
+                `;
+                
+                // Сортируем варианты по популярности
+                const sortedOptions = Object.entries(stats.options)
+                    .filter(([option, count]) => count > 0)
+                    .sort((a, b) => b[1] - a[1]);
+                
+                sortedOptions.forEach(([option, count]) => {
+                    const percentage = ((count / stats.total) * 100).toFixed(1);
+                    statsHTML += `
+                        <div class="stat-item">
+                            <div class="stat-label">
+                                <span>${option}</span>
+                                <span>${percentage}%</span>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: ${percentage}%"></div>
+                            </div>
+                            <div class="stat-count">${count} из ${stats.total}</div>
+                        </div>
+                    `;
+                });
+                
+                statsHTML += `</div>`;
+            });
+            
+            statsContainer.innerHTML = statsHTML || '<p style="text-align: center; padding: 40px; color: #666;">Нет данных для отображения статистики.</p>';
+        }
+        
+        // Загрузка таблицы ответов
+        function loadResponsesTable(users, allAnswers, completions) {
+            const tableBody = document.getElementById('responses-table-body');
+            tableBody.innerHTML = '';
+            
+            completions.forEach((completion, index) => {
+                const user = users.find(u => u.id === completion.userId);
+                if (!user) return;
+                
+                const answers = allAnswers[user.id] || {};
+                
+                const row = document.createElement('tr');
+                
+                // Форматируем ответы для отображения
+                const traditions = formatAnswer(answers[1], 'checkbox');
+                const plans = formatAnswer(answers[2], 'radio');
+                const gift = answers[3] || 'Нет ответа';
+                const expectations = formatAnswer(answers[4], 'radio');
+                const movie = answers[5] || 'Нет ответа';
+                const mood = answers[6] || 'Нет ответа';
+                const place = formatAnswer(answers[7], 'checkbox');
+                const prepTime = formatAnswer(answers[8], 'radio');
+                const wishes = answers[10] || 'Нет ответа';
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${traditions}</td>
+                    <td>${plans}</td>
+                    <td>${gift}</td>
+                    <td>${expectations}</td>
+                    <td>${movie}</td>
+                    <td>${mood}</td>
+                    <td>${place}</td>
+                    <td>${prepTime}</td>
+                    <td>${wishes}</td>
+                    <td>${new Date(completion.date).toLocaleDateString('ru-RU')}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            if (completions.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="13" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-inbox" style="font-size: 2rem; color: #ccc; margin-bottom: 15px; display: block;"></i>
+                            Пока нет данных об ответах. Дождитесь, пока пользователи заполнят опрос.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Загрузка таблицы совпадений
+        function loadMatchesTable(users, allAnswers, completions) {
+            const tableBody = document.getElementById('matches-table-body');
+            if (!tableBody) return;
+            
+            // Сначала собираем статистику по популярным ответам
+            const popularAnswers = getPopularAnswers(allAnswers);
+            
+            tableBody.innerHTML = '';
+            
+            completions.forEach((completion) => {
+                const user = users.find(u => u.id === completion.userId);
+                if (!user) return;
+                
+                const answers = allAnswers[user.id] || {};
+                
+                // Вычисляем процент совпадения
+                const matchResult = calculateMatchPercentage(answers, popularAnswers);
+                
+                // Определяем цвет баджа в зависимости от процента совпадения
+                let matchClass = 'match-low';
+                if (matchResult.percentage >= 70) matchClass = 'match-high';
+                else if (matchResult.percentage >= 40) matchClass = 'match-medium';
+                
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td><strong>${user.username}</strong></td>
+                    <td>${user.email}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="match-value">${matchResult.percentage}%</span>
+                            <span class="match-badge ${matchClass}">${matchResult.percentage >= 70 ? 'Высокое' : matchResult.percentage >= 40 ? 'Среднее' : 'Низкое'}</span>
+                        </div>
+                    </td>
+                    <td>${matchResult.matchedQuestions} из ${matchResult.totalQuestions}</td>
+                    <td>${matchResult.matchedAnswers.join(', ').substring(0, 50)}${matchResult.matchedAnswers.join(', ').length > 50 ? '...' : ''}</td>
+                    <td>${new Date(completion.date).toLocaleDateString('ru-RU')}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            if (completions.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-users" style="font-size: 2rem; color: #ccc; margin-bottom: 15px; display: block;"></i>
+                            Нет данных для сравнения совпадений.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        // Получение популярных ответов
+        function getPopularAnswers(allAnswers) {
+            const answerCounts = {};
+            
+            // Инициализируем структуру для подсчета
+            surveyQuestions.forEach(question => {
+                if (question.type === 'radio' || question.type === 'select' || question.type === 'checkbox') {
+                    answerCounts[question.id] = {};
+                    question.options.forEach(option => {
+                        answerCounts[question.id][option] = 0;
+                    });
+                }
+            });
+            
+            // Считаем ответы
+            Object.values(allAnswers).forEach(userAnswers => {
+                Object.entries(userAnswers).forEach(([questionId, answer]) => {
+                    const questionIdNum = parseInt(questionId);
+                    const question = surveyQuestions.find(q => q.id === questionIdNum);
+                    if (!question || !answerCounts[questionIdNum]) return;
+                    
+                    if (question.type === 'radio' || question.type === 'select') {
+                        let answerValue = '';
+                        if (typeof answer === 'string') {
+                            answerValue = answer;
+                        } else if (answer && answer.value) {
+                            answerValue = answer.value;
+                        }
+                        
+                        if (answerValue && answerCounts[questionIdNum][answerValue] !== undefined) {
+                            answerCounts[questionIdNum][answerValue]++;
+                        }
+                    } else if (question.type === 'checkbox') {
+                        let answers = [];
+                        if (Array.isArray(answer)) {
+                            answers = answer;
+                        } else if (answer && answer.value && Array.isArray(answer.value)) {
+                            answers = answer.value;
+                        }
+                        
+                        answers.forEach(ans => {
+                            if (answerCounts[questionIdNum][ans] !== undefined) {
+                                answerCounts[questionIdNum][ans]++;
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Находим самый популярный ответ для каждого вопроса
+            const popularAnswers = {};
+            Object.entries(answerCounts).forEach(([questionId, counts]) => {
+                let maxCount = 0;
+                let popularAnswer = '';
+                
+                Object.entries(counts).forEach(([option, count]) => {
+                    if (count > maxCount) {
+                        maxCount = count;
+                        popularAnswer = option;
+                    }
+                });
+                
+                if (popularAnswer) {
+                    popularAnswers[questionId] = popularAnswer;
+                }
+            });
+            
+            return popularAnswers;
+        }
+        
+        // Вычисление процента совпадения
+        function calculateMatchPercentage(userAnswers, popularAnswers) {
+            let matchedQuestions = 0;
+            let totalQuestions = 0;
+            const matchedAnswers = [];
+            
+            Object.entries(userAnswers).forEach(([questionId, answer]) => {
+                const questionIdNum = parseInt(questionId);
+                const question = surveyQuestions.find(q => q.id === questionIdNum);
+                if (!question || !popularAnswers[questionId]) return;
+                
+                totalQuestions++;
+                
+                let userAnswerValue = '';
+                if (question.type === 'radio' || question.type === 'select') {
+                    if (typeof answer === 'string') {
+                        userAnswerValue = answer;
+                    } else if (answer && answer.value) {
+                        userAnswerValue = answer.value;
+                    }
+                } else if (question.type === 'checkbox') {
+                    // Для checkbox считаем совпадением, если пользователь выбрал популярный вариант
+                    let answers = [];
+                    if (Array.isArray(answer)) {
+                        answers = answer;
+                    } else if (answer && answer.value && Array.isArray(answer.value)) {
+                        answers = answer.value;
+                    }
+                    
+                    if (answers.includes(popularAnswers[questionId])) {
+                        matchedQuestions++;
+                        matchedAnswers.push(`Вопрос ${questionId}`);
+                        return;
+                    }
+                }
+                
+                if (userAnswerValue === popularAnswers[questionId]) {
+                    matchedQuestions++;
+                    matchedAnswers.push(`Вопрос ${questionId}`);
+                }
+            });
+            
+            const percentage = totalQuestions > 0 ? Math.round((matchedQuestions / totalQuestions) * 100) : 0;
+            
+            return {
+                percentage,
+                matchedQuestions,
+                totalQuestions,
+                matchedAnswers
+            };
+        }
+        
+        // Форматирование ответа для отображения
+        function formatAnswer(answer, type) {
+            if (!answer && answer !== 0) return 'Нет ответа';
+            
+            if (typeof answer === 'string') return answer;
+            
+            if (type === 'checkbox') {
+                if (Array.isArray(answer)) {
+                    return answer.join(', ');
+                } else if (answer.value && Array.isArray(answer.value)) {
+                    let result = answer.value.join(', ');
+                    if (answer.other) {
+                        result += ` (${answer.other})`;
+                    }
+                    return result;
+                }
+            } else if (type === 'radio') {
+                if (answer.value) {
+                    return answer.other ? `${answer.value} (${answer.other})` : answer.value;
+                }
+                return answer;
+            }
+            
+            return String(answer);
+        }
+        
+        // Экспорт данных в CSV
+        function exportToCSV() {
+            const users = JSON.parse(localStorage.getItem('newYearSurveyUsers') || '[]');
+            const allAnswers = JSON.parse(localStorage.getItem('newYearSurveyAnswers') || '{}');
+            const completions = JSON.parse(localStorage.getItem('newYearSurveyCompletions') || '[]');
+            
+            if (completions.length === 0) {
+                showNotification('Нет данных для экспорта', 'error');
+                return;
+            }
+            
+            let csv = 'ID,Пользователь,Email,Традиции,Планы на 2026,Подарок,Ожидания,Фильм,Настроение,Место празднования,Время подготовки,Возраст (Дед Мороз),Пожелания,Дата\n';
+            
+            completions.forEach((completion, index) => {
+                const user = users.find(u => u.id === completion.userId);
+                if (!user) return;
+                
+                const answers = allAnswers[user.id] || {};
+                
+                const traditions = `"${formatAnswer(answers[1], 'checkbox').replace(/"/g, '""')}"`;
+                const plans = `"${formatAnswer(answers[2], 'radio').replace(/"/g, '""')}"`;
+                const gift = `"${(answers[3] || 'Нет ответа').replace(/"/g, '""')}"`;
+                const expectations = `"${formatAnswer(answers[4], 'radio').replace(/"/g, '""')}"`;
+                const movie = `"${(answers[5] || 'Нет ответа').replace(/"/g, '""')}"`;
+                const mood = `"${(answers[6] || 'Нет ответа').replace(/"/g, '""')}"`;
+                const place = `"${formatAnswer(answers[7], 'checkbox').replace(/"/g, '""')}"`;
+                const prepTime = `"${formatAnswer(answers[8], 'radio').replace(/"/g, '""')}"`;
+                const santaAge = `"${(answers[9] !== undefined ? answers[9] : 'Нет ответа').toString().replace(/"/g, '""')}"`;
+                const wishes = `"${(answers[10] || 'Нет ответа').replace(/"/g, '""')}"`;
+                
+                csv += `${index + 1},"${user.username}","${user.email}",${traditions},${plans},${gift},${expectations},${movie},${mood},${place},${prepTime},${santaAge},${wishes},"${new Date(completion.date).toLocaleDateString('ru-RU')}"\n`;
+            });
+            
+            // Создаем ссылку для скачивания
+            const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'новогодний_опрос_2026_результаты.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Данные успешно экспортированы в CSV', 'success');
+        }
+        
+        // Очистка всех данных
+        function clearAllData() {
+            if (confirm('Вы уверены, что хотите удалить ВСЕ данные опроса? Это действие нельзя отменить.')) {
+                localStorage.removeItem('newYearSurveyUsers');
+                localStorage.removeItem('newYearSurveyAnswers');
+                localStorage.removeItem('newYearSurveyCompletions');
+                localStorage.removeItem('newYearSurveyState');
+                
+                appState.currentUser = null;
+                appState.userAnswers = {};
+                appState.currentQuestionIndex = 0;
+                
+                showNotification('Все данные успешно удалены', 'success');
+                loadAdminData();
+                showPage('register');
+            }
+        }
+        
+        // Обновление информации о пользователе
+        function updateUserInfo() {
+            if (appState.currentUser) {
+                document.getElementById('current-user').textContent = appState.currentUser.username;
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        // Показать ошибку в поле
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.add('has-error');
+                const errorMessage = element.querySelector('.error-message');
+                if (errorMessage) {
+                    errorMessage.textContent = message;
+                }
+            }
+        }
+        
+        // Очистить ошибку в поле
+        function clearError(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.remove('has-error');
+            }
+        }
+        
+        // Очистить все ошибки на странице
+        function clearErrors(pageId) {
+            const page = document.getElementById(`${pageId}-page`);
+            if (page) {
+                const errorElements = page.querySelectorAll('.has-error');
+                errorElements.forEach(el => {
+                    el.classList.remove('has-error');
+                });
+            }
+        }
+        
+        // Проверка email
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Сохранение состояния в localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('newYearSurveyState', JSON.stringify({
+                currentUser: appState.currentUser,
+                currentQuestionIndex: appState.currentQuestionIndex,
+                userAnswers: appState.userAnswers
+            }));
+        }
+        
+        // Загрузка состояния из localStorage
+        function loadFromLocalStorage() {
+            const savedState = JSON.parse(localStorage.getItem('newYearSurveyState') || '{}');
+            
+            if (savedState.currentUser) {
+                appState.currentUser = savedState.currentUser;
+            }
+            
+            if (savedState.currentQuestionIndex !== undefined) {
+                appState.currentQuestionIndex = savedState.currentQuestionIndex;
+            }
+            
+            if (savedState.userAnswers) {
+                appState.userAnswers = savedState.userAnswers;
+            }
+        }
+    </script>
+</body>
+</html>
